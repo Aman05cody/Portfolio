@@ -1,6 +1,7 @@
 # Aman Prasad Bari · Portfolio V2
 
 Personal portfolio for Aman Prasad Bari, a Computer Science (IoT) undergraduate in Kolkata. The site highlights RepSense, SnapClass, and Expense Budget AI, and discovers other eligible projects from GitHub. It uses the Next.js App Router, React, and a lazy-loaded Three.js hero. The Vinext scripts support the original local ChatGPT Site workflow. Use native Next.js on Vercel.
+
 Link: https://aman-prasad-bari-portfolio.vercel.app/
 
 ## Run locally
