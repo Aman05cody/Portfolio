@@ -64,8 +64,8 @@ export default async function Home() {
           <div className="about-text reveal">
             <h2>About me<span>.</span></h2>
             <p className="lead">I’m a B.Tech Computer Science &amp; Engineering (IoT) student at {education.college} in Kolkata.</p>
-            <p>I build practical machine learning applications in Python. My projects use pose estimation to measure exercise form, face recognition to record attendance, and machine learning to suggest spending categories and forecast expenses.</p>
-            <p>I’m developing my machine learning fundamentals and exploring deep learning, generative AI, computer vision, and NLP through hands-on projects.</p>
+            <p>I build Python applications that apply AI, machine learning, and data science to real-world problems.</p>
+            <p>I’m working toward becoming an AI software engineer and learning by building.</p>
           </div>
         </div>
       </section>

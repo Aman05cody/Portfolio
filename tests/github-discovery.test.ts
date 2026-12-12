@@ -79,7 +79,8 @@ test("metadata uses the default branch and verified featured projects keep prece
   assert.equal(projects[0].link, undefined);
   assert.equal(projects[1].title, "RepSense");
   assert.equal(projects[1].image?.src, "/projects/repsense.webp");
-  assert.equal(projects[2].link?.url, "https://snapclass-landing-cyan.vercel.app/");
+  assert.deepEqual(projects[1].link, { url: "https://repsense-ai-gym-coach.netlify.app/", label: "Landing page" });
+  assert.deepEqual(projects[2].link, { url: "https://snapclass-landing-cyan.vercel.app/", label: "Landing page" });
   assert.equal(projects[4].title, "invalid");
   assert.equal(projects[4].image, undefined);
   assert.equal(projects[4].link?.url, "https://example.com/");
