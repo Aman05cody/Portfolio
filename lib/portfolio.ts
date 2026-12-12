@@ -15,13 +15,29 @@ export const profile = {
 };
 
 export const education = {
-  degree: "B.Tech Computer Science & Engineering (IoT)",
+  degree: "B.Tech in Computer Science & Engineering (IoT)",
   college: "Techno Main Salt Lake",
   university: "MAKAUT",
   years: "2024–2028",
   cgpa: "8.09/10" as string | null,
 };
 
+export const schoolEducation = [
+  {
+    level: "Higher Secondary Education",
+    school: "Maria’s Day School, Howrah",
+    qualification: "ISC (Class XII)",
+    year: "2024",
+    score: "95.5%",
+  },
+  {
+    level: "Secondary Education",
+    school: "Maria’s Day School, Howrah",
+    qualification: "ICSE (Class X)",
+    year: "2022",
+    score: "96.4%",
+  },
+];
 
 export const discovery = {
   topic: "portfolio",

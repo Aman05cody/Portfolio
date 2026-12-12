@@ -166,26 +166,50 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .button:hover, .contact-links :is(a, button):hover { color: var(--coral); border-color: var(--coral); }
 .button.primary:hover, .contact-links a:first-child:hover { background: var(--coral); color: var(--coral-ink); }
 .hero-art { position: relative; min-width: 0; }
-.data-frame { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1500 / 770; background: var(--deep); }
-.data-fallback, .neural-scene { position: absolute; inset: 0; transition: opacity .5s var(--ease); }
-.data-fallback { background: center / cover no-repeat url("/data-workflow-dark.webp"); }
-:root[data-theme="light"] .data-fallback { background-image: url("/data-workflow-light.webp"); }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .data-fallback { background-image: url("/data-workflow-light.webp"); }
+.data-frame {
+  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1500 / 770;
+  background: radial-gradient(ellipse at 51% 49%, var(--halo), transparent 72%), var(--bg);
+  border: 1px solid var(--rule);
+  touch-action: pan-y pinch-zoom;
 }
-.neural-scene { opacity: 0; background: radial-gradient(ellipse at center, var(--halo), transparent 72%); }
-.neural-scene canvas { display: block; width: 100%; height: 100%; }
-.has-webgl .neural-scene { opacity: 1; }
+.data-art {
+  --beyond-complexity: url("/beyond-complexity-dark.webp");
+  --beyond-projection: url("/beyond-projection-dark.webp");
+  --beyond-clarity: url("/beyond-clarity-dark.webp");
+}
+:root[data-theme="light"] .data-art {
+  --beyond-complexity: url("/beyond-complexity-light.webp");
+  --beyond-projection: url("/beyond-projection-light.webp");
+  --beyond-clarity: url("/beyond-clarity-light.webp");
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .data-art {
+    --beyond-complexity: url("/beyond-complexity-light.webp");
+    --beyond-projection: url("/beyond-projection-light.webp");
+    --beyond-clarity: url("/beyond-clarity-light.webp");
+  }
+}
+.data-fallback, .beyond-scene { position: absolute; inset: 0; transition: opacity .35s var(--ease); }
+.data-fallback { background: center / cover no-repeat var(--beyond-projection); }
+.data-art[data-selected-stage="0"] .data-fallback { background-image: var(--beyond-complexity); }
+.data-art[data-selected-stage="2"] .data-fallback { background-image: var(--beyond-clarity); }
+.beyond-scene { opacity: 0; }
+.beyond-scene canvas { display: block; width: 100%; height: 100%; }
+.has-webgl .beyond-scene { opacity: 1; }
 .has-webgl .data-fallback { opacity: 0; visibility: hidden; }
 .data-caption { padding-top: 10px; }
 .data-caption-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 660; }
-.data-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: 4px 7px; }
+.data-caption-heading #beyond-dimensions-title { font: 620 clamp(1.17rem, 2.05vw, 1.85rem)/1.1 var(--head); letter-spacing: -.025em; }
+#beyond-dimensions-caption { margin-top: 3px; color: var(--muted); font-size: .85rem; font-weight: 400; }
+.data-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 12px 7px; }
 .data-stages button { min-height: 44px; padding: 3px 2px; border: 0; border-top: 1px solid var(--rule); background: transparent; color: var(--muted); font-size: clamp(.73rem, 1.4vw, .9rem); text-align: left; }
+.data-stages button span { color: var(--accent); font: .73em var(--mono); white-space: nowrap; }
 .data-stages button:is([data-current="true"], :hover) { border-top-color: var(--coral); color: var(--ink); }
 .data-stages button[data-current="true"] { box-shadow: inset 0 1px var(--coral); }
 #data-stage-description { color: var(--muted); font-size: .875rem; min-height: 2.6em; }
 .data-note { color: var(--accent); font: .69rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .07em; }
 .motion-control { width: 34px; height: 34px; }
+.data-art:not(.has-webgl) .motion-control { visibility: hidden; }
 .hero-foot { min-height: 72px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); }
 .index-link { display: flex; gap: 14px; align-items: center; color: var(--muted); }
 .index-link b { color: var(--coral); font-weight: 400; }
@@ -284,8 +308,20 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .education h3 { font-size: clamp(1.6rem, 3.1vw, 3.2rem); line-height: 1; }
 .education p { color: var(--muted); margin-top: 9px; }
 .education .degree { color: var(--ink); font-size: 1.07rem; }
-.education .grade { margin-top: 20px; color: var(--ink); }
-.grade small { color: var(--muted); margin-left: 6px; }
+.education .grade { margin-top: 20px; color: var(--coral); font: 600 1.65rem/1.1 var(--head); }
+.education .grade small { color: var(--muted); margin-left: 6px; font: 400 .78rem var(--mono); }
+.school-education {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 4vw, 56px); margin-top: clamp(24px, 4vw, 50px);
+}
+.school-education article {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+  gap: 8px 16px; padding-block: 16px; border-top: 1px solid var(--rule);
+}
+.school-education h3 { font: 400 .73rem/1.4 var(--mono); color: var(--accent); text-transform: uppercase; }
+.school-education p { color: var(--muted); font-size: .88rem; }
+.school-education .school-name { color: var(--ink); font: 600 clamp(1rem, 2.15vw, 1.35rem)/1.25 var(--head); margin-block: 6px 3px; }
+.school-education .school-score { color: var(--coral); font: 600 clamp(1.35rem, 3vw, 2.1rem)/1 var(--head); }
 #credentials-title { font-size: clamp(2.35rem, 7.5vw, 7.25rem); overflow-wrap: anywhere; }
 .credentials-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -410,6 +446,7 @@ footer { background: var(--bg); border-top: 1px solid var(--rule); }
   .project:nth-child(even) :is(.project-content, .project-visual) { grid-area: auto; }
   .project-index { padding-block: 3px; }
   .education { gap: 17px; }
+  .school-education { grid-template-columns: minmax(0, 1fr); }
   .contact h2 { font-size: clamp(3.1rem, 11vw, 5.8rem); }
   .footer-inner { grid-template-columns: 1fr; gap: 17px; padding-bottom: 28px; }
   .footer-signature { font-size: 24vw; }

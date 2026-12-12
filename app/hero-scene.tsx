@@ -18,13 +18,13 @@ export function HeroScene() {
 
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("webgl2", options);
-      // Keep the illustration and avoid the JavaScript download on unsupported devices.
+      // Leave the static composition in place when WebGL2 is unavailable.
       if (!(context instanceof WebGL2RenderingContext)) return;
 
       const release = () => context.getExtension("WEBGL_lose_context")?.loseContext();
-      import("./neural-scene").then(({ mountNeuralScene }) => {
+      import("./beyond-scene").then(({ mountBeyondScene }) => {
         if (cancelled) { release(); return; }
-        dispose = mountNeuralScene(element, canvas, context);
+        dispose = mountBeyondScene(element, canvas, context);
       }).catch(release);
     });
 
@@ -36,5 +36,5 @@ export function HeroScene() {
     };
   }, []);
 
-  return <div className="neural-scene" ref={target} aria-hidden="true"/>;
+  return <div className="beyond-scene" ref={target} aria-hidden="true"/>;
 }

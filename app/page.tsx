@@ -10,7 +10,7 @@ import { Credentials } from "./credentials";
 import { ContactForm } from "./contact-form";
 import { getProjects } from "../lib/github-projects";
 import { jsonLd, projectMetadata } from "../lib/site-metadata";
-import { education, profile } from "../lib/portfolio";
+import { education, profile, schoolEducation } from "../lib/portfolio";
 
 const { linkedin, github } = profile;
 const email = `mailto:${profile.email}`;
@@ -119,6 +119,16 @@ export default async function Home() {
               {education.cgpa && <p className="grade">{education.cgpa} <small>CGPA</small></p>}
             </div>
           </article>
+          <div className="school-education">
+            {schoolEducation.map(({ level, school, qualification, year, score }) => <article key={level}>
+              <div>
+                <h3>{level}</h3>
+                <p className="school-name">{school}</p>
+                <p>{qualification} <span aria-hidden="true">·</span> <time dateTime={year}>{year}</time></p>
+              </div>
+              <p className="school-score">{score}</p>
+            </article>)}
+          </div>
         </div>
       </section>
 

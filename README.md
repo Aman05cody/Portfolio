@@ -116,4 +116,4 @@ The portfolio hosts the original no-phone résumé at its existing download URL.
 
 The public ChatGPT Site and the local preview are separate releases. To review this checkout in VS Code, run `npm ci` if dependencies are missing, then `npm run dev:next -- --port 4173`. Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). In the managed workspace, use `sites-preview stop` and `sites-preview start /workspace/scratch/75e25ce12098/portfolio`, then open the returned URL.
 
-The homepage shows the four-stage data artwork in browsers without WebGL 2. WebGL 2 devices load the Three.js scene on demand. The current résumé and the public credentials section contain Hardwired, Prime AI/ML, and Emertxe. Keep participation-only originals outside `public/`.
+Beyond Dimensions loads its Three.js scene on demand and supports horizontal touch drag. Browsers without WebGL 2 use static stage illustrations in both themes. The current résumé and the public credentials section contain Hardwired, Prime AI/ML, and Emertxe. Keep participation-only originals outside `public/`.
