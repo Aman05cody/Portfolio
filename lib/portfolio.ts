@@ -1,0 +1,115 @@
+export const profile = {
+  name: "Aman Prasad Bari",
+  roles: ["AI/ML Enthusiast", "CSE (IoT) Undergraduate", "Problem Solver"],
+  location: "Kolkata, India",
+  email: "amanprasadbari05@gmail.com",
+  githubUsername: "Aman05cody",
+  github: "https://github.com/Aman05cody",
+  linkedin: "https://www.linkedin.com/in/aman-prasad-bari/",
+  availability: "Open to AI/ML internships, projects, and collaborations.",
+  resumePath: "/Aman-Prasad-Bari-Resume.pdf",
+  portrait: {
+    src: "/profile/aman-prasad-bari.webp",
+    alt: "Aman Prasad Bari wearing glasses and a black shirt",
+  } as PortfolioImage | null,
+};
+
+export const education = {
+  degree: "B.Tech Computer Science & Engineering (IoT)",
+  college: "Techno Main Salt Lake",
+  university: "MAKAUT",
+  years: "2024–2028",
+  cgpa: "8.09/10" as string | null,
+};
+
+
+export const discovery = {
+  topic: "portfolio",
+  allowForks: false,
+  // Matching ignores capitals and separators. Add any renamed repository here.
+  excludedRepositories: [
+    "AttendIQ",
+    "AttendIQ — Smart Attendance + Focus Tracker",
+    "SkyGuard",
+    "SkyGuard-AI",
+    "AI-Text-Summarizer", // Temporarily hidden. Remove this entry to allow topic-based discovery again.
+  ],
+};
+
+export type PortfolioImage = { src: string; alt: string };
+export type Project = {
+  repository: string;
+  repoUrl: string;
+  title: string;
+  category?: string;
+  art?: "pose" | "face" | "text";
+  description?: string;
+  technologies: string[];
+  link?: { url: string; label: string };
+  image?: PortfolioImage;
+  screenshots?: string[];
+  featured?: boolean;
+  order?: number;
+  language?: string | null;
+  updatedAt?: string;
+  topics?: string[];
+  defaultBranch?: string;
+  caseStudy?: {
+    problem?: string;
+    approach?: string;
+    features?: string[];
+    results?: string;
+    limitations?: string;
+  };
+};
+
+// An entry can be removed once the repository's portfolio topic and metadata are ready.
+export const featuredProjects: Project[] = [
+  {
+    repository: "RepSense---AI-Gym-Coach",
+    repoUrl: "https://github.com/Aman05cody/RepSense---AI-Gym-Coach",
+    title: "RepSense",
+    category: "AI Gym Coach",
+    art: "pose",
+    image: {
+      src: "/projects/repsense.webp",
+      alt: "RepSense welcome screen and training profile setup",
+    },
+    description: "Counts reps and sets from camera pose landmarks, tracks exercise form, and saves workout history. Groq powers the coaching feedback.",
+    technologies: ["Python", "Streamlit", "MediaPipe", "OpenCV", "SQLite", "Groq API"],
+    link: { url: "https://repsense-ai-gym-coach.streamlit.app/", label: "Live demo" },
+    featured: true,
+    order: 1,
+  },
+  {
+    repository: "snapclass-AI-Attendance",
+    repoUrl: "https://github.com/Aman05cody/snapclass-AI-Attendance",
+    title: "SnapClass",
+    category: "AI Attendance System",
+    art: "face",
+    image: {
+      src: "/projects/snapclass.webp",
+      alt: "SnapClass home screen with separate student and teacher portals",
+    },
+    description: "Matches faces in classroom photos and voices in audio clips to enrolled students. Teachers review matches and save attendance to Supabase.",
+    technologies: ["Python", "Streamlit", "dlib", "Resemblyzer", "librosa", "Supabase"],
+    link: { url: "https://snapclass-landing-cyan.vercel.app/", label: "Live demo" },
+    featured: true,
+    order: 2,
+  },
+  {
+    repository: "Expense-Budget-AI",
+    repoUrl: "https://github.com/Aman05cody/Expense-Budget-AI",
+    title: "Expense Budget AI",
+    category: "Smart Spending Tracker",
+    image: {
+      src: "/projects/expense-budget-ai.webp",
+      alt: "Expense Budget AI demo dashboard with savings, income, spending, and cash-flow charts",
+    },
+    description: "Imports CSV, Excel, and text-based PDF statements, suggests transaction categories, tracks budget limits, and forecasts spending. Exports filtered reports to PDF and Excel.",
+    technologies: ["Python", "Streamlit", "pandas", "scikit-learn", "SQLite", "Plotly"],
+    link: { url: "https://expense-budget-ai.streamlit.app/", label: "Live demo" },
+    featured: true,
+    order: 3,
+  },
+];
