@@ -7,7 +7,7 @@ export const profile = {
   github: "https://github.com/Aman05cody",
   linkedin: "https://www.linkedin.com/in/aman-prasad-bari/",
   availability: "Open to AI/ML internships, projects, and collaborations.",
-  resumePath: "/Aman-Prasad-Bari-Resume.pdf",
+  resumePath: "/Aman_Prasad_Bari_Resume_Nophone.pdf",
   portrait: {
     src: "/profile/aman-prasad-bari.webp",
     alt: "Aman Prasad Bari wearing glasses and a black shirt",
