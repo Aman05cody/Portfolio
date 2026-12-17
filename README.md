@@ -104,11 +104,11 @@ Use repository-relative paths to PNG, JPEG, WebP, AVIF, or GIF images. A missing
 
 ## Contact form setup
 
-The same-origin POST route at `/api/contact` validates requests before calling Upstash Redis and Resend. It uses a honeypot, an atomic limit of 3 attempts per 15 minutes per visitor and 25 attempts per day for the site, and a Resend idempotency key for identical messages. It sends plain text to `amanprasadbari05@gmail.com` with the visitor’s address as Reply-To. The form clears only after Resend accepts the request. The existing email link is available independently.
+The contact form sends validated messages to Formspree through the same-origin `/api/contact` route.
 
-1. In [Resend](https://resend.com/), create a sending API key and add it as `RESEND_API_KEY`. For a no-domain test, set `CONTACT_FROM_EMAIL=onboarding@resend.dev` and use a Resend account whose own email is the fixed recipient above. This sender is for account-owner testing. For production sending, verify a domain you control in Resend, then set `CONTACT_FROM_EMAIL` to a sender at that domain.
-2. In [Upstash](https://console.upstash.com/), create a Redis database and copy its HTTPS REST URL and write-capable REST token into `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Free-tier email and database usage are subject to provider quotas. Preview environments can use a separate Redis database to preserve the production quota.
-3. Add the four variables in `.env.local` for local testing or in the Vercel project’s environment settings for Preview or Production. Keep them server-only. Locally run `npm run dev:next`, open the contact section, send a uniquely titled test message, and verify both the Resend delivery event and the recipient inbox. With settings absent, a valid submission returns an unavailable message and the direct email link remains usable.
+1. Create a form in [Formspree](https://formspree.io/) and verify the notification inbox.
+2. Set `FORMSPREE_FORM_ID` in Vercel production to the ID at the end of the form endpoint. For local testing, set it in `.env.local`.
+3. Deploy, submit a test message from the portfolio, and confirm it appears in the Formspree inbox.
 
 The portfolio hosts the original no-phone résumé at its existing download URL. Its embedded Google Drive certificate links retain their Drive sharing permissions.
 
