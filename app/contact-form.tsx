@@ -35,7 +35,7 @@ export function ContactForm() {
   return <form className="write-form" method="post" onSubmit={submit} aria-label="Contact form">
     <label>Name<input name="name" autoComplete="name" required maxLength={80}/></label>
     <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254}/></label>
-    <label>Message<textarea name="message" rows={5} required minLength={10} maxLength={2000}/></label>
+    <label>Message<textarea name="message" rows={5} required maxLength={2000}/></label>
     <div className="sr-only" aria-hidden="true">
       <label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off"/></label>
     </div>

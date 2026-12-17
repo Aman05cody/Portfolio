@@ -3,7 +3,7 @@ import { z } from "zod";
 const form = z.object({
   name: z.string().trim().min(1).max(80).regex(/^[^\r\n\x00-\x1f\x7f]+$/u),
   email: z.email().max(254),
-  message: z.string().trim().min(10).max(2000),
+  message: z.string().trim().min(1).max(2000),
   website: z.string().max(200),
 });
 
@@ -48,7 +48,7 @@ export async function handleContact(request: Request, env: Record<string, string
     return result(415, "This form requires a JSON submission.");
   }
   const validation = form.safeParse(await readBody(request).catch(() => undefined));
-  if (!validation.success) return result(400, "Enter a name, valid email, and a message of 10–2,000 characters.");
+  if (!validation.success) return result(400, "Enter a name, valid email, and a message of up to 2,000 characters.");
   const { name, email, message, website } = validation.data;
   if (website) return result(400, "This submission could not be accepted.");
 
@@ -73,7 +73,7 @@ export async function handleContact(request: Request, env: Record<string, string
 
     const receipt = z.object({ ok: z.literal(true) }).safeParse(await response.json().catch(() => undefined));
     if (!receipt.success) return result(502, "Formspree did not confirm acceptance. Please retry or use the email link.");
-    return result(200, "Your message was accepted for delivery.");
+    return result(200, "Message sent successfully.");
   } catch {
     return result(503, "The form is temporarily unavailable. Please retry or use the email link.");
   }
