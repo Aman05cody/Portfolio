@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowUpRight, CalendarDays, Code2, Flame, RefreshCw, Trophy } from "lucide-react";
+import { ArrowUpRight, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent } from "react";
+import type { KeyboardEvent } from "react";
 import type { LeetCodeResponse, LeetCodeSnapshot } from "../lib/leetcode";
 import styles from "./leetcode-dashboard.module.css";
 
@@ -93,23 +93,11 @@ function Solved({ snapshot }: { snapshot: LeetCodeSnapshot }) {
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, [total]);
 
-  const percent = (solved: number) => total ? Math.min(100, solved / total * 100) : 0;
-  const ring = snapshot.breakdown.map(({ difficulty, solved }, index, breakdown) => {
-    const start = breakdown.slice(0, index).reduce((sum, level) => sum + (level.solved ?? 0), 0);
-    return `var(--dsa-${difficulty.toLowerCase()}) ${percent(start)}% ${percent(start + (solved ?? 0))}%`;
-  });
-  const stop = percent(snapshot.breakdown.reduce((sum, level) => sum + (level.solved ?? 0), 0));
   return <div className={styles.solved} ref={target}>
-    <div className={`${styles.ring} ${shown ? styles.ringEnter : ""}`}
-      style={{ background: `conic-gradient(${ring.join(", ")}, var(--rule) ${stop}% 100%)` }}>
-      <div><strong aria-hidden="true">{numberFormat.format(count?.total === total ? count.value : total)}</strong>
-        <span className="sr-only">{total}</span><small>Problems solved</small></div>
-    </div>
-    <div className={styles.difficulties}>{snapshot.breakdown.map(({ difficulty, solved, available }) =>
-      <div key={difficulty} style={{ "--level": `var(--dsa-${difficulty.toLowerCase()})` } as CSSProperties}>
-        <p><span>{difficulty}</span><strong>{solved === null ? "—" : numberFormat.format(solved)}{available ? <small> / {numberFormat.format(available)}</small> : null}</strong></p>
-        {solved !== null && available ? <progress aria-label={`${difficulty} problems solved`} max={available} value={solved}/> : null}
-      </div>)}</div>
+    <strong className={shown ? styles.countEnter : undefined} aria-hidden="true">
+      {numberFormat.format(count?.total === total ? count.value : total)}
+    </strong>
+    <span className="sr-only">{total}</span>
   </div>;
 }
 
@@ -155,20 +143,12 @@ function Activity({ days }: { days: NonNullable<LeetCodeSnapshot["calendar"]>["d
 
 export function LeetCodeDashboard() {
   const { snapshot, status, busy, stale, refresh } = useSnapshot();
-  const metrics = snapshot ? [
-    { label: "Current streak", value: snapshot.calendar?.current, suffix: " days", Icon: Flame },
-    { label: "Longest streak", value: snapshot.longestStreak, suffix: " days", Icon: Trophy },
-    { label: "Active days", value: snapshot.activeDays, suffix: "", Icon: CalendarDays },
-    { label: "Global ranking", value: snapshot.ranking, prefix: "#", suffix: "", Icon: Trophy },
-  ].filter(metric => metric.value != null) : [];
-
   return <section id="problem-solving" className={`section ${styles.section}`} aria-labelledby="dsa-title">
     <div className="container reveal">
       <h2 id="dsa-title">Problem Solving &amp; DSA<span>.</span></h2>
-      <p className={styles.subtitle}>Building stronger algorithmic thinking, one problem at a time.</p>
       <div className={styles.dashboard}>
         <div className={styles.profile}>
-          <div className={styles.identity}><Code2 size={28} aria-hidden="true"/><div><strong>Aman Prasad Bari</strong><p>LeetCode · @amanpb06 · C++</p></div></div>
+          <span className={styles.handle}>LeetCode · @amanpb06</span>
           <div className={styles.profileActions}>
             <a href="https://leetcode.com/u/amanpb06/" target="_blank" rel="noreferrer">View LeetCode Profile <ArrowUpRight size={15} aria-hidden="true"/></a>
             <button type="button" aria-label="Refresh LeetCode statistics" title="Refresh statistics" disabled={busy}
@@ -181,29 +161,17 @@ export function LeetCodeDashboard() {
         {snapshot ? <>
           <div className={styles.overview}>
             <div className={styles.panel}><h3>Problems solved</h3><Solved snapshot={snapshot}/></div>
-            {metrics.length > 0 && <div className={styles.metrics}>{metrics.map(({ label, value, prefix, suffix, Icon }) =>
-              <div className={styles.panel} key={label}><Icon size={16} aria-hidden="true"/><p>{label}</p>
-                <strong>{prefix}{numberFormat.format(value!)}{suffix && <small>{suffix}</small>}</strong></div>)}</div>}
-          </div>
-          {snapshot.calendar && <Activity days={snapshot.calendar.days}/>}
-          {(snapshot.recent.length > 0 || snapshot.badges.length > 0 || snapshot.languages.length > 0) &&
-          <div className={styles.overview}>
-            {snapshot.recent.length > 0 && <div className={styles.panel}>
-              <h3>Recently accepted</h3><ul className={styles.rows}>{snapshot.recent.map(problem =>
-                <li key={problem.titleSlug}><a href={`https://leetcode.com/problems/${problem.titleSlug}/`} target="_blank" rel="noreferrer">{problem.title} <ArrowUpRight size={13} aria-hidden="true"/></a>
-                  <time dateTime={new Date(problem.timestamp * 1000).toISOString()}>{dateFormat.format(problem.timestamp * 1000)}</time></li>)}</ul>
-            </div>}
-            {(snapshot.badges.length > 0 || snapshot.languages.length > 0) && <div className={styles.panel}>
-              {snapshot.badges.length > 0 && <><h3>LeetCode badges</h3><ul className={styles.badges}>{snapshot.badges.map((badge, index) =>
+            <div className={styles.panel}>
+              <h3>LeetCode badges</h3>
+              {snapshot.badges.length ? <ul className={styles.badges}>{snapshot.badges.map((badge, index) =>
                 <li key={`${badge.displayName}-${index}`}>{badge.icon && (
                   // The URL is validated server-side, and LeetCode serves badge SVGs directly.
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={badge.icon} alt="" width={28} height={28} loading="lazy"/>
-                )}<div>{badge.displayName}{badge.creationDate && <time dateTime={badge.creationDate}>{dateFormat.format(new Date(badge.creationDate))}</time>}</div></li>)}</ul></>}
-              {snapshot.languages.length > 0 && <><h3>Languages</h3><ul className={styles.languages}>{snapshot.languages.map(language =>
-                <li key={language.languageName} data-primary={language.languageName === "C++"}>{language.languageName} <strong>{language.problemsSolved}</strong></li>)}</ul></>}
-            </div>}
-          </div>}
+                )}<span>{badge.displayName}</span></li>)}</ul> : <p className={styles.status}>No badges to display.</p>}
+            </div>
+          </div>
+          {snapshot.calendar && <Activity days={snapshot.calendar.days}/>}
         </> : <div className={styles.placeholder} aria-hidden="true" data-loading={status === "loading"}><div/><div/><div/></div>}
       </div>
     </div>
