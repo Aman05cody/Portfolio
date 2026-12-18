@@ -1,6 +1,7 @@
 .section {
   --dsa-easy: #16977e;
   --dsa-medium: #c38a28;
+  --dsa-hard: #dd6d5e;
   --dsa-blue: #4e8ad9;
 }
 .section h2 { font-size: clamp(2.4rem, 6.7vw, 6rem); }
@@ -16,15 +17,22 @@
 .status { display: flex; align-items: center; gap: 7px; min-height: 20px; }
 .status i { width: 7px; height: 7px; border-radius: 100%; background: var(--dsa-easy); }
 .status i[data-stale="true"] { background: var(--dsa-medium); }
-.overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; }
+.overview { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
 .panel { padding: clamp(14px, 2.5vw, 24px); background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; min-width: 0; transition: border-color .2s; }
 .panel:hover { border-color: color-mix(in srgb, var(--dsa-blue) 45%, var(--rule)); }
 .panel h3 { font-size: 1rem; }
 .handle { font-size: .86rem; color: var(--muted); }
-.solved { margin-top: 8px; }
-.solved strong { display: block; font: 600 clamp(2rem, 5vw, 3.5rem)/1 var(--head); }
-.countEnter { animation: count-in .72s var(--ease) both; }
-@keyframes count-in { from { opacity: .35; transform: translateY(4px); } }
+.solved { display: flex; align-items: center; gap: clamp(12px, 4vw, 35px); margin-top: 14px; }
+.ring { width: clamp(100px, 19vw, 155px); aspect-ratio: 1; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.ringEnter { animation: ring-in .72s var(--ease) both; }
+@keyframes ring-in { from { opacity: .28; transform: scale(.9); } }
+.ring > div { width: 86%; aspect-ratio: 1; border-radius: 50%; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring strong { font: 600 clamp(1.6rem, 4vw, 2.8rem)/1 var(--head); }
+.ring small { font-size: .64rem; color: var(--muted); }
+.difficulties { flex: 1; min-width: 0; display: grid; gap: 9px; }
+.difficulties p { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: .8rem; }
+.difficulties small { font-weight: 400; color: var(--muted); }
+.difficulties progress { display: block; width: 100%; height: 5px; accent-color: var(--level); margin-top: 6px; }
 .panelHeading { flex-wrap: wrap; }
 .scroll { overflow-x: auto; margin-top: 12px; padding: 3px 2px 8px; }
 .calendar { --step: 14px; display: grid; grid-template-columns: 32px max-content; grid-template-rows: 21px auto; width: max-content; }
@@ -45,7 +53,7 @@
 .legend { display: flex; align-items: center; gap: 4px; }
 .badges { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 9px 0 0; }
 .badges li { display: flex; align-items: center; gap: 7px; font-size: .78rem; padding: 5px 8px; background: var(--bg); border: 1px solid var(--rule); border-radius: 5px; }
-.placeholder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; }
+.placeholder { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
 .placeholder div { min-height: 104px; background: var(--surface); border-radius: 10px; border: 1px solid var(--rule); }
 .placeholder div:last-child { grid-column: 1 / -1; }
 .placeholder[data-loading="true"] { animation: pulse 1.6s ease-in-out infinite alternate; }
@@ -57,5 +65,5 @@
   .days button { width: 13px; height: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .refresh:disabled svg, .countEnter, .placeholder[data-loading="true"] { animation: none; }
+  .refresh:disabled svg, .ringEnter, .placeholder[data-loading="true"] { animation: none; }
 }

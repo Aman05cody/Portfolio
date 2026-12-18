@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
 import type { LeetCodeResponse, LeetCodeSnapshot } from "../lib/leetcode";
 import styles from "./leetcode-dashboard.module.css";
 
@@ -93,11 +93,23 @@ function Solved({ snapshot }: { snapshot: LeetCodeSnapshot }) {
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, [total]);
 
+  const percent = (solved: number) => total ? Math.min(100, solved / total * 100) : 0;
+  const ring = snapshot.breakdown.map(({ difficulty, solved }, index, breakdown) => {
+    const start = breakdown.slice(0, index).reduce((sum, level) => sum + (level.solved ?? 0), 0);
+    return `var(--dsa-${difficulty.toLowerCase()}) ${percent(start)}% ${percent(start + (solved ?? 0))}%`;
+  });
+  const stop = percent(snapshot.breakdown.reduce((sum, level) => sum + (level.solved ?? 0), 0));
   return <div className={styles.solved} ref={target}>
-    <strong className={shown ? styles.countEnter : undefined} aria-hidden="true">
-      {numberFormat.format(count?.total === total ? count.value : total)}
-    </strong>
-    <span className="sr-only">{total}</span>
+    <div className={`${styles.ring} ${shown ? styles.ringEnter : ""}`}
+      style={{ background: `conic-gradient(${ring.join(", ")}, var(--rule) ${stop}% 100%)` }}>
+      <div><strong aria-hidden="true">{numberFormat.format(count?.total === total ? count.value : total)}</strong>
+        <span className="sr-only">{total}</span><small>Problems solved</small></div>
+    </div>
+    <div className={styles.difficulties}>{snapshot.breakdown.map(({ difficulty, solved, available }) =>
+      <div key={difficulty} style={{ "--level": `var(--dsa-${difficulty.toLowerCase()})` } as CSSProperties}>
+        <p><span>{difficulty}</span><strong>{solved === null ? "—" : numberFormat.format(solved)}{available ? <small> / {numberFormat.format(available)}</small> : null}</strong></p>
+        {solved !== null && available ? <progress aria-label={`${difficulty} problems solved`} max={available} value={solved}/> : null}
+      </div>)}</div>
   </div>;
 }
 
@@ -160,7 +172,7 @@ export function LeetCodeDashboard() {
         </p>
         {snapshot ? <>
           <div className={styles.overview}>
-            <div className={styles.panel}><h3>Problems solved</h3><Solved snapshot={snapshot}/></div>
+            <div className={styles.panel}><Solved snapshot={snapshot}/></div>
             <div className={styles.panel}>
               <h3>LeetCode badges</h3>
               {snapshot.badges.length ? <ul className={styles.badges}>{snapshot.badges.map((badge, index) =>
