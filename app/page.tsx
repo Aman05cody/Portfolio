@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight, Download, Mail, MapPin } from "lucide
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { CopyEmail, Effects, Navigation, TypeRole } from "./interactive";
 import { Skills } from "./skills";
+import { LeetCodeDashboard } from "./leetcode-dashboard";
 import { ProjectArt } from "./visuals";
 import { DataHero } from "./data-hero";
 import { AssetImage } from "./asset-image";
@@ -73,6 +74,8 @@ export default async function Home() {
       <section tabIndex={-1} id="skills" className="section band">
         <div className="container reveal"><Skills/></div>
       </section>
+
+      <LeetCodeDashboard/>
 
       <section tabIndex={-1} id="projects" className="section">
         <div className="container">
