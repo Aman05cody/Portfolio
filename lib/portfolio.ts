@@ -82,6 +82,29 @@ export type Project = {
 // An entry can be removed once the repository's portfolio topic and metadata are ready.
 export const featuredProjects: Project[] = [
   {
+    repository: "RetainIQ",
+    repoUrl: "https://github.com/Aman05cody/RetainIQ",
+    title: "RetainIQ",
+    category: "AI Customer Intelligence & Retention Platform",
+    image: {
+      src: "/projects/retainiq.webp",
+      alt: "Live RetainIQ executive dashboard for the IBM Telco benchmark",
+    },
+    screenshots: ["/projects/retainiq.webp", "/projects/retainiq-map.webp"],
+    description: "Analyzes churn risk for 7,043 IBM Telco benchmark customers with SHAP explanations, customer segmentation, a PCA map, financial exposure, retention scenarios, and an evidence-based analytics Copilot.",
+    technologies: ["Python", "scikit-learn", "SHAP", "PostgreSQL", "FastAPI", "Next.js"],
+    link: { url: "https://retain-iq-three.vercel.app", label: "Live demo" },
+    featured: true,
+    order: 0,
+    caseStudy: {
+      problem: "Subscription teams need evidence to decide which customers to review for retention.",
+      approach: "Versioned churn and segmentation models feed SQL rollups through a scoped FastAPI service.",
+      features: ["Churn propensity with SHAP", "K-Means and PCA", "Financial exposure and retention scenarios", "Analytics Copilot"],
+      results: "The public benchmark reconciles 7,043 customers and 1,869 observed churns.",
+      limitations: "Exposure is a benchmark proxy. Retention scenarios depend on user-supplied assumptions.",
+    },
+  },
+  {
     repository: "RepSense---AI-Gym-Coach",
     repoUrl: "https://github.com/Aman05cody/RepSense---AI-Gym-Coach",
     title: "RepSense",
