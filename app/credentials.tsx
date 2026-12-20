@@ -9,6 +9,7 @@ const categoryIcons = {
   Achievement: Award,
   "Course certification": GraduationCap,
   Internship: Briefcase,
+  "Virtual Job Simulation": GraduationCap,
 };
 
 export function Credentials() {

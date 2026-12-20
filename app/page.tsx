@@ -41,7 +41,7 @@ export default async function Home() {
               <p className="hero-description">I’m a computer science undergraduate exploring AI, machine learning, data science, and analytics through practical Python applications.</p>
               <div className="actions">
                 <a className="button primary" href="#projects" data-interaction="magnet">View projects <ArrowDown size={17}/></a>
-                {profile.resumePath && <a className="button secondary" href={profile.resumePath} download data-interaction="magnet">Download résumé <Download size={17}/></a>}
+                {profile.resumePath && <a className="button secondary" href={profile.resumePath} download="Aman_Prasad_Bari_Resume_Nophone.pdf" data-interaction="magnet">Download résumé <Download size={17}/></a>}
               </div>
             </div>
             <DataHero/>

@@ -6,7 +6,7 @@ type CertificateImage = {
 
 export type Credential = {
   id: string;
-  category: "Achievement" | "Course certification" | "Internship";
+  category: "Achievement" | "Course certification" | "Internship" | "Virtual Job Simulation";
   title: string;
   issuer: string;
   date?: string;
@@ -47,6 +47,18 @@ export const credentials: readonly Credential[] = [
     certificate: {
       src: "/certificates/emertxe-mern.preview.webp", width: 1800, height: 1273,
       pdf: "/certificates/emertxe-mern.pdf",
+    },
+  },
+  {
+    id: "bcg-x-forage",
+    category: "Virtual Job Simulation",
+    title: "BCG X – Data Science Job Simulation",
+    issuer: "BCG X via Forage",
+    date: "December 19, 2026",
+    description: "Completed practical tasks in business problem framing, exploratory data analysis, data cleaning, feature engineering, machine learning modeling and evaluation.",
+    certificate: {
+      src: "/certificates/bcg-x-forage.preview.webp", width: 1800, height: 1275,
+      pdf: "/certificates/bcg-x-forage.pdf",
     },
   },
 ];

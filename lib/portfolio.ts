@@ -7,7 +7,7 @@ export const profile = {
   github: "https://github.com/Aman05cody",
   linkedin: "https://www.linkedin.com/in/aman-prasad-bari/",
   availability: "Open to AI/ML internships, projects, and collaborations.",
-  resumePath: "/Aman_Prasad_Bari_Resume_Nophone.pdf",
+  resumePath: "/Aman_Prasad_Bari_Resume_Nophone_2026-12.pdf",
   portrait: {
     src: "/profile/aman-prasad-bari.webp",
     alt: "Aman Prasad Bari wearing glasses and a black shirt",
@@ -150,5 +150,20 @@ export const featuredProjects: Project[] = [
     link: { url: "https://expense-budget-ai.streamlit.app/", label: "Live demo" },
     featured: true,
     order: 3,
+  },
+  {
+    repository: "HomelyHub",
+    repoUrl: "https://github.com/Aman05cody/HomelyHub",
+    title: "HomelyHub",
+    category: "Property Booking Platform · Emertxe Internship",
+    image: {
+      src: "/projects/homelyhub.webp",
+      alt: "HomelyHub property discovery page with rental listings and a destination search bar",
+    },
+    description: "A holiday rental platform for searching stays, publishing listings, managing bookings, and planning trips with an AI itinerary assistant.",
+    technologies: ["React", "Node.js", "Express", "MongoDB", "ImageKit", "Groq API"],
+    link: { url: "https://homelyhubpt.netlify.app/", label: "Live demo" },
+    featured: true,
+    order: 4,
   },
 ];
