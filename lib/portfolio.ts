@@ -62,6 +62,8 @@ export type Project = {
   description?: string;
   technologies: string[];
   link?: { url: string; label: string };
+  analyticsLink?: { url: string; label: string };
+  evidenceLinks?: { url: string; label: string }[];
   image?: PortfolioImage;
   screenshots?: string[];
   featured?: boolean;
@@ -81,6 +83,26 @@ export type Project = {
 
 // An entry can be removed once the repository's portfolio topic and metadata are ready.
 export const featuredProjects: Project[] = [
+  {
+    repository: "RetailIQ",
+    repoUrl: "https://github.com/Aman05cody/RetailIQ",
+    title: "RetailIQ — Full-Stack E-commerce & Business Intelligence Platform",
+    category: "3D Commerce · Business Intelligence",
+    image: {
+      src: "/projects/retailiq-studio.webp",
+      alt: "Live RetailIQ Studio Edit dark-mode storefront with interactive 3D headphone model",
+    },
+    description: "An interactive Three.js storefront with PostgreSQL-backed checkout, protected inventory and operational reporting. Its separate historical Olist warehouse analyzes 99,441 placed orders across six dashboards, 16 SQL analytical views and 49 authored DAX measures.",
+    technologies: ["Next.js", "TypeScript", "Three.js", "FastAPI", "PostgreSQL", "Python ETL", "SQL", "Power BI", "DAX"],
+    link: { url: "https://retail-iq-smoky.vercel.app/", label: "Live application" },
+    analyticsLink: { url: "https://retailiq-web-five.vercel.app/", label: "Analytics dashboard" },
+    evidenceLinks: [
+      { url: "/projects/retailiq-historical.webp", label: "Historical BI screenshot (live)" },
+      { url: "/projects/retailiq-admin-local.webp", label: "Admin screenshot (local test)" },
+    ],
+    featured: true,
+    order: -1,
+  },
   {
     repository: "RetainIQ",
     repoUrl: "https://github.com/Aman05cody/RetainIQ",

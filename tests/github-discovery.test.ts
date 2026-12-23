@@ -57,7 +57,7 @@ test("discovery paginates and requests metadata only for unique, public and elig
   assert.equal(projects[0].image, undefined);
   assert.equal(projects[0].link, undefined);
   assert.deepEqual(combineProjects(await discoverProjects(owner, "read-only", mockGitHub([[]]).fetcher))
-    .map(project => project.repository), ["RetainIQ", "RepSense---AI-Gym-Coach", "snapclass-AI-Attendance", "Expense-Budget-AI", "HomelyHub", "DocuMind"]);
+    .map(project => project.repository), ["RetailIQ", "RetainIQ", "RepSense---AI-Gym-Coach", "snapclass-AI-Attendance", "Expense-Budget-AI", "HomelyHub", "DocuMind"]);
 });
 
 test("metadata uses the default branch and verified featured projects keep precedence", async () => {
@@ -72,18 +72,18 @@ test("metadata uses the default branch and verified featured projects keep prece
   });
   const projects = combineProjects(await discoverProjects(owner, "read-only", stub.fetcher));
   assert.deepEqual(projects.map(project => project.repository), [
-    "RetainIQ", "first", "RepSense---AI-Gym-Coach", "snapclass-AI-Attendance", "Expense-Budget-AI", "HomelyHub", "DocuMind", "invalid",
+    "RetailIQ", "RetainIQ", "first", "RepSense---AI-Gym-Coach", "snapclass-AI-Attendance", "Expense-Budget-AI", "HomelyHub", "DocuMind", "invalid",
   ]);
-  assert.equal(projects[1].image?.src, "https://raw.githubusercontent.com/Aman05cody/first/refs/heads/release/v2/shots/demo%20shot.png");
-  assert.deepEqual(projects[1].technologies, ["Python"]);
-  assert.equal(projects[1].link, undefined);
-  assert.equal(projects[2].title, "RepSense");
-  assert.equal(projects[2].image?.src, "/projects/repsense.webp");
-  assert.deepEqual(projects[2].link, { url: "https://repsense-ai-gym-coach.netlify.app/", label: "Landing page" });
-  assert.deepEqual(projects[3].link, { url: "https://snapclass-landing-cyan.vercel.app/", label: "Landing page" });
-  assert.equal(projects[7].title, "invalid");
-  assert.equal(projects[7].image, undefined);
-  assert.equal(projects[7].link?.url, "https://example.com/");
+  assert.equal(projects[2].image?.src, "https://raw.githubusercontent.com/Aman05cody/first/refs/heads/release/v2/shots/demo%20shot.png");
+  assert.deepEqual(projects[2].technologies, ["Python"]);
+  assert.equal(projects[2].link, undefined);
+  assert.equal(projects[3].title, "RepSense");
+  assert.equal(projects[3].image?.src, "/projects/repsense.webp");
+  assert.deepEqual(projects[3].link, { url: "https://repsense-ai-gym-coach.netlify.app/", label: "Landing page" });
+  assert.deepEqual(projects[4].link, { url: "https://snapclass-landing-cyan.vercel.app/", label: "Landing page" });
+  assert.equal(projects[8].title, "invalid");
+  assert.equal(projects[8].image, undefined);
+  assert.equal(projects[8].link?.url, "https://example.com/");
 });
 
 test("a refreshed public listing drops repos that are no longer present", async () => {
@@ -109,4 +109,14 @@ test("rate limits, service errors and network failures reject the sync snapshot"
   await assert.rejects(() => discoverProjects(owner, undefined, async () => {
     throw new Error("Network details");
   }), /failed or timed out/);
+});
+
+
+test("RetailIQ verified featured card merges automatic discovery without duplication", async () => {
+  const discovered = await discoverProjects(owner, "read-only", mockGitHub([[repo("RetailIQ")]]).fetcher);
+  const matching = combineProjects(discovered).filter(project => project.repository === "RetailIQ");
+  assert.equal(matching.length, 1);
+  assert.equal(matching[0].link?.url, "https://retail-iq-smoky.vercel.app/");
+  assert.equal(matching[0].analyticsLink?.url, "https://retailiq-web-five.vercel.app/");
+  assert.ok(matching[0].evidenceLinks?.some(link => link.label.includes("local test")));
 });

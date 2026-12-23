@@ -103,6 +103,8 @@ export default async function Home() {
                 <div className="project-links">
                   <a href={project.repoUrl} aria-label={project.title + " on GitHub"} target="_blank" rel="noopener noreferrer"><GitHubIcon/> GitHub</a>
                   {project.link && <a href={project.link.url} aria-label={project.link.label + " for " + project.title} target="_blank" rel="noopener noreferrer">{project.link.label} <ArrowUpRight/></a>}
+                  {project.analyticsLink && <a href={project.analyticsLink.url} target="_blank" rel="noopener noreferrer">{project.analyticsLink.label} <ArrowUpRight/></a>}
+                  {project.evidenceLinks?.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <ArrowUpRight/></a>)}
                 </div>
               </div>
             </article>;
