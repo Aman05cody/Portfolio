@@ -166,4 +166,27 @@ export const featuredProjects: Project[] = [
     featured: true,
     order: 4,
   },
+  {
+    repository: "DocuMind",
+    repoUrl: "https://github.com/Aman05cody/DocuMind",
+    title: "DocuMind",
+    category: "Document Intelligence & Knowledge Retrieval",
+    art: "text",
+    image: {
+      src: "/projects/documind.webp",
+      alt: "DocuMind local workspace preview from Phase 6",
+    },
+    description: "Indexes PDF, DOCX, TXT and Markdown documents locally, with keyword retrieval and clickable source passages. The live sample workspace contains 12 documents and 36 passages, with retrieval-only evidence.",
+    technologies: ["Python", "FastAPI", "Next.js", "TypeScript", "SQLite", "BM25"],
+    link: { url: "https://frontend-gilt-eight-34.vercel.app/", label: "Live demo" },
+    featured: true,
+    order: 5,
+    caseStudy: {
+      problem: "Find relevant document evidence without losing the original source context.",
+      approach: "Parse and chunk documents, index text, rank matching passages and expose the original excerpts.",
+      features: ["Local private accounts", "Four document formats", "Keyword retrieval", "Clickable source passages"],
+      results: "On 20 labeled answerable synthetic queries, keyword Recall@5 was 0.775 and MRR was 0.750. All 75 returned references were verified against the stored passages.",
+      limitations: "Public demo is read-only. Hosted private persistence, current neural inference and live Groq answers remain unverified.",
+    },
+  },
 ];

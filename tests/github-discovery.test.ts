@@ -57,7 +57,7 @@ test("discovery paginates and requests metadata only for unique, public and elig
   assert.equal(projects[0].image, undefined);
   assert.equal(projects[0].link, undefined);
   assert.deepEqual(combineProjects(await discoverProjects(owner, "read-only", mockGitHub([[]]).fetcher))
-    .map(project => project.repository), ["RetainIQ", "RepSense---AI-Gym-Coach", "snapclass-AI-Attendance", "Expense-Budget-AI", "HomelyHub"]);
+    .map(project => project.repository), ["RetainIQ", "RepSense---AI-Gym-Coach", "snapclass-AI-Attendance", "Expense-Budget-AI", "HomelyHub", "DocuMind"]);
 });
 
 test("metadata uses the default branch and verified featured projects keep precedence", async () => {
@@ -72,7 +72,7 @@ test("metadata uses the default branch and verified featured projects keep prece
   });
   const projects = combineProjects(await discoverProjects(owner, "read-only", stub.fetcher));
   assert.deepEqual(projects.map(project => project.repository), [
-    "RetainIQ", "first", "RepSense---AI-Gym-Coach", "snapclass-AI-Attendance", "Expense-Budget-AI", "HomelyHub", "invalid",
+    "RetainIQ", "first", "RepSense---AI-Gym-Coach", "snapclass-AI-Attendance", "Expense-Budget-AI", "HomelyHub", "DocuMind", "invalid",
   ]);
   assert.equal(projects[1].image?.src, "https://raw.githubusercontent.com/Aman05cody/first/refs/heads/release/v2/shots/demo%20shot.png");
   assert.deepEqual(projects[1].technologies, ["Python"]);
@@ -81,9 +81,9 @@ test("metadata uses the default branch and verified featured projects keep prece
   assert.equal(projects[2].image?.src, "/projects/repsense.webp");
   assert.deepEqual(projects[2].link, { url: "https://repsense-ai-gym-coach.netlify.app/", label: "Landing page" });
   assert.deepEqual(projects[3].link, { url: "https://snapclass-landing-cyan.vercel.app/", label: "Landing page" });
-  assert.equal(projects[6].title, "invalid");
-  assert.equal(projects[6].image, undefined);
-  assert.equal(projects[6].link?.url, "https://example.com/");
+  assert.equal(projects[7].title, "invalid");
+  assert.equal(projects[7].image, undefined);
+  assert.equal(projects[7].link?.url, "https://example.com/");
 });
 
 test("a refreshed public listing drops repos that are no longer present", async () => {
